@@ -137,12 +137,135 @@ function Icon({ name, fill = false }) {
   );
 }
 
+const mapPins = [
+  {
+    id: "a",
+    top: "38%",
+    left: "22%",
+    label: "Carniceria",
+    sublabel: "El Gaucho",
+    discount: "-30%",
+    price: "$5.950",
+    category: "carniceria",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDolmDwE0P73Oup7LjMkA0J5-tTnvcY7VH06aczH-Kmyj1GmfiJ8-dpVZPeudyqs9LxgvSxY0LghsK_ePchvsgbAty7q_A4VpvNjP2aaIi__5loPqNKYaXKSTJztxI7yvpL5e2CmuHSy7Yi0Xl31mgzRj51faH0D4jBLGp0H-0E7DEqqDb7vjgDpVp5l0i1pXBpFsQuxLUGFc8S_Qi5cOFS5ZHSQ7W5o_S22uKnmdehqsOKgYMSvRwYgK91enTHo99czsnat4F2bR4w",
+    address: "Av. H. Yrigoyen 234",
+    timer: "Vence en 3 dias",
+  },
+  {
+    id: "b",
+    top: "58%",
+    left: "60%",
+    label: "Vineria",
+    sublabel: "Don Pedro",
+    discount: "-25%",
+    price: "$9.000",
+    category: "vineria",
+    image: "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=400&q=80",
+    address: "Av. Balloffet 112",
+    timer: "Vence en 5 dias",
+  },
+  {
+    id: "c",
+    top: "25%",
+    left: "58%",
+    label: "Ferreteria",
+    sublabel: "San Martin",
+    discount: "-40%",
+    price: "$51.000",
+    category: "ferreteria",
+    image: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80",
+    address: "San Martin 548",
+    timer: "Vence manana",
+    urgent: true,
+  },
+  {
+    id: "d",
+    top: "70%",
+    left: "30%",
+    label: "Panaderia",
+    sublabel: "El Sol",
+    discount: "-15%",
+    price: "$1.020",
+    category: "panaderia",
+    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAeaIqqREIxQfi9LV0UlTzFFDtU3qWFdexw4wGXJ1LovSfe_VFkVOVjC1GZ_rgncYWKp2wuxykehGjFiqKxwUW0Ggyi_xkQi_8tCITYOd_2CysfwPbILT-1NM_ExiR35hiZGG2-viihQMghwE6Fscfy6PFakZSYosFDnoChqsX-r-FeVhKTui6v2HbywBqdpqT6AVY2OEidNeKidJ7cxuLWVK2PeWS_HelwYjCiLY-ZRsLthjh0VSXZ886CJlDfLR1sxjFoAmFFE831",
+    address: "Rivadavia 890",
+    timer: "Termina en 02:45",
+  },
+];
+
+function MapView() {
+  const [selected, setSelected] = useState(null);
+  const active = mapPins.find((p) => p.id === selected);
+
+  return (
+    <div className="mobile-map">
+      <div className="map-tiles">
+        <div className="map-block map-block-park" />
+        <div className="map-block map-block-park-2" />
+        <div className="map-road map-road-h map-road-h1" />
+        <div className="map-road map-road-h map-road-h2" />
+        <div className="map-road map-road-h map-road-h3" />
+        <div className="map-road map-road-h map-road-h4" />
+        <div className="map-road map-road-v map-road-v1" />
+        <div className="map-road map-road-v map-road-v2" />
+        <div className="map-road map-road-v map-road-v3" />
+        <div className="map-road map-road-v map-road-v4" />
+        <div className="map-avenue map-avenue-h" />
+        <div className="map-avenue map-avenue-v" />
+        <div className="map-label-street map-street-1">San Martin</div>
+        <div className="map-label-street map-street-2">Yrigoyen</div>
+        <div className="map-label-street map-street-3">Rivadavia</div>
+      </div>
+
+      {mapPins.map((pin) => (
+        <button
+          key={pin.id}
+          className={`map-pin map-pin-${pin.id} ${selected === pin.id ? "map-pin-active" : ""} ${pin.urgent ? "map-pin-urgent" : ""}`}
+          style={{ top: pin.top, left: pin.left }}
+          onClick={() => setSelected(selected === pin.id ? null : pin.id)}
+        >
+          <span className="map-pin-icon"><Icon name="location_on" fill /></span>
+          <span className="map-pin-label">{pin.discount}</span>
+        </button>
+      ))}
+
+      {selected && (
+        <button className="map-backdrop" onClick={() => setSelected(null)} />
+      )}
+
+      {active ? (
+        <div className="map-bottom-sheet map-bottom-sheet-open">
+          <div className="map-sheet-handle" />
+          <div className="map-sheet-inner">
+            <img src={active.image} alt={active.label} className="map-sheet-img" />
+            <div className="map-sheet-info">
+              <p className="map-sheet-merchant">{active.label} · {active.sublabel}</p>
+              <h4 className="map-sheet-title">{active.label === "Carniceria" ? "Asado de Tira x Kg" : active.label === "Vineria" ? "Malbec Reserva 2021" : active.label === "Ferreteria" ? "Taladro Percutor 750W" : "Pan de Masa Madre"}</h4>
+              <div className="map-sheet-row">
+                <strong className="map-sheet-price">{active.price}</strong>
+                <span className={`map-sheet-timer ${active.urgent ? "urgent" : ""}`}>
+                  <Icon name={active.urgent ? "alarm" : "schedule"} /> {active.timer}
+                </span>
+              </div>
+              <div className="map-sheet-address"><Icon name="location_on" /> {active.address}, San Rafael</div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="map-bottom-sheet">
+          <div className="map-sheet-handle" />
+          <p className="map-hint"><Icon name="ads_click" /> Tocá un pin para ver la oferta</p>
+          <div className="map-pin-count">{mapPins.length} ofertas cerca tuyo</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MobileApp() {
   const [activeTab, setActiveTab] = useState("offers");
   const [activeCategory, setActiveCategory] = useState("Todas");
-  const [fxClass, setFxClass] = useState("tab-fx-wave");
-
-  const effects = ["tab-fx-wave", "tab-fx-zoom", "tab-fx-flip"];
+  const [fxClass, setFxClass] = useState("");
 
   const panel = useMemo(() => {
     if (activeTab === "offers") {
@@ -268,32 +391,14 @@ function MobileApp() {
       );
     }
 
-    return (
-      <div className="mobile-map">
-        <div className="map-glass">
-          <h3>Mapa de Ofertas</h3>
-          <p>Toca un pin para ver descuentos cercanos.</p>
-        </div>
-        <div className="pins">
-          <button className="pin pin-a">
-            <Icon name="location_on" fill />
-          </button>
-          <button className="pin pin-b">
-            <Icon name="location_on" fill />
-          </button>
-          <button className="pin pin-c">
-            <Icon name="location_on" fill />
-          </button>
-        </div>
-      </div>
-    );
+    return <MapView />;
+
   }, [activeCategory, activeTab]);
 
   const handleTab = (tabId, index) => {
-    if (tabId === activeTab) {
-      return;
-    }
-    setFxClass(effects[(Date.now() + index) % effects.length]);
+    if (tabId === activeTab) return;
+    const currentIndex = mobileTabs.findIndex((t) => t.id === activeTab);
+    setFxClass(index > currentIndex ? "tab-fx-slide-right" : "tab-fx-slide-left");
     setActiveTab(tabId);
   };
 
@@ -306,7 +411,7 @@ function MobileApp() {
           {activeTab === "offers" ? (
             <>
               <div className="brand-row">
-                <h1>OfertaCity</h1>
+                <h1 className="brand-logo"><Icon name="sell" fill />OfertaCity</h1>
                 <button className="location-pill">
                   <Icon name="location_on" /> San Rafael, Mza
                 </button>
