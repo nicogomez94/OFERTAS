@@ -301,50 +301,46 @@ function MobileApp() {
     <section className="mobile-only">
       <div className="mobile-glow mobile-glow-a" />
       <div className="mobile-glow mobile-glow-b" />
-      <div className="phone-shell">
-        <div className="phone-notch" />
-        <div className="phone-screen">
-          <header className="phone-header">
-            {activeTab === "offers" ? (
-              <>
-                <div className="brand-row">
-                  <h1>OfertaCity</h1>
-                  <button className="location-pill">
-                    <Icon name="location_on" /> San Rafael, Mza
-                  </button>
-                </div>
-              </>
-            ) : (
-              <div className="sub-header-row">
-                <button className="back-btn">
-                  <Icon name="arrow_back" />
+      <div className="mobile-screen">
+        <header className="phone-header">
+          {activeTab === "offers" ? (
+            <>
+              <div className="brand-row">
+                <h1>OfertaCity</h1>
+                <button className="location-pill">
+                  <Icon name="location_on" /> San Rafael, Mza
                 </button>
-                <h2>
-                  {activeTab === "rubros"
-                    ? "Rubros"
-                    : activeTab === "favoritos"
-                      ? "Mis Favoritos"
-                      : "Mapa"}
-                </h2>
-                <span />
               </div>
-            )}
-          </header>
-          <main className={`phone-content ${fxClass}`}>{panel}</main>
-          <footer className="phone-tabs">
-            {mobileTabs.map((tab, index) => (
-              <button
-                className={activeTab === tab.id ? "active" : ""}
-                key={tab.id}
-                onClick={() => handleTab(tab.id, index)}
-              >
-                <Icon name={tab.icon} fill={activeTab === tab.id} />
-                <span>{tab.label}</span>
+            </>
+          ) : (
+            <div className="sub-header-row">
+              <button className="back-btn">
+                <Icon name="arrow_back" />
               </button>
-            ))}
-          </footer>
-          <div className="home-indicator" />
-        </div>
+              <h2>
+                {activeTab === "rubros"
+                  ? "Rubros"
+                  : activeTab === "favoritos"
+                    ? "Mis Favoritos"
+                    : "Mapa"}
+              </h2>
+              <span />
+            </div>
+          )}
+        </header>
+        <main className={`phone-content ${fxClass}`}>{panel}</main>
+        <footer className="phone-tabs">
+          {mobileTabs.map((tab, index) => (
+            <button
+              className={activeTab === tab.id ? "active" : ""}
+              key={tab.id}
+              onClick={() => handleTab(tab.id, index)}
+            >
+              <Icon name={tab.icon} fill={activeTab === tab.id} />
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </footer>
       </div>
     </section>
   );

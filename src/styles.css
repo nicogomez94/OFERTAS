@@ -606,9 +606,7 @@ button {
 .mobile-only {
   min-height: 100dvh;
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 1.1rem;
+  padding: 0;
   background: radial-gradient(circle at 20% -10%, #a50031 0%, #7d0227 42%, #570013 100%);
   position: relative;
 }
@@ -635,34 +633,13 @@ button {
   animation-delay: -2.4s;
 }
 
-.phone-shell {
-  width: min(100%, 402px);
-  height: min(95dvh, 860px);
-  border-radius: 50px;
-  border: 7px solid #451317;
-  background: #6f001f;
-  padding: 9px;
-  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.6);
-  position: relative;
-}
-
-.phone-notch {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 136px;
-  height: 28px;
-  border-bottom-left-radius: 18px;
-  border-bottom-right-radius: 18px;
-  background: #66001f;
-  z-index: 6;
-}
-
-.phone-screen {
+.mobile-screen {
+  width: 100%;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
   background: #f4f0ec;
-  border-radius: 42px;
-  height: 100%;
+  border-radius: 0;
   overflow: hidden;
   position: relative;
   display: flex;
@@ -734,7 +711,7 @@ button {
   flex: 1;
   overflow-y: auto;
   scrollbar-width: none;
-  padding: 0.8rem 0.65rem 6.3rem;
+  padding: 0.8rem 0.65rem 5.8rem;
 }
 
 .phone-content::-webkit-scrollbar {
@@ -1106,15 +1083,15 @@ button {
 
 .phone-tabs {
   position: absolute;
-  bottom: 15px;
-  left: 8px;
-  right: 8px;
+  bottom: 0;
+  left: 0;
+  right: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.2rem;
   background: rgba(255, 255, 255, 0.96);
-  border-radius: 1.1rem;
-  padding: 0.22rem;
+  border-radius: 1.1rem 1.1rem 0 0;
+  padding: 0.32rem 0.22rem 0.5rem;
 }
 
 .phone-tabs button {
@@ -1138,18 +1115,6 @@ button {
   color: #8a0228;
   box-shadow: inset 0 0 0 4px rgba(236, 215, 150, 0.85);
   transform: translateY(-2px);
-}
-
-.home-indicator {
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 120px;
-  height: 5px;
-  border-radius: 999px;
-  background: #2b2a2a;
-  opacity: 0.85;
 }
 
 .tab-fx-wave {
@@ -1185,7 +1150,7 @@ button {
   }
 
   .mobile-only {
-    display: flex;
+    display: block;
   }
 }
 
