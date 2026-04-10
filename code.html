@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#f5f0ed",
+                      "surface-container": "#f2edea",
+                      "surface": "#fdf8f5",
+                      "on-background": "#1c1b1a",
+                      "surface-container-low": "#f8f3f0",
+                      "on-tertiary-container": "#f88792",
+                      "surface-container-high": "#ece7e4",
+                      "on-tertiary-fixed": "#40000e",
+                      "inverse-surface": "#32302e",
+                      "background": "#fdf8f5",
+                      "secondary-fixed": "#ffdf9e",
+                      "secondary-fixed-dim": "#fabd00",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#e0bfbf",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed": "#261a00",
+                      "on-secondary-container": "#6c5000",
+                      "tertiary-container": "#721f2d",
+                      "on-tertiary-fixed-variant": "#7e2835",
+                      "primary-fixed-dim": "#ffb3b5",
+                      "on-error": "#ffffff",
+                      "primary": "#570013",
+                      "outline": "#8c7071",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#ffb2b8",
+                      "surface-tint": "#af2b3e",
+                      "surface-container-highest": "#e6e2df",
+                      "surface-dim": "#ded9d6",
+                      "on-primary-container": "#ff828a",
+                      "on-surface": "#1c1b1a",
+                      "on-primary-fixed": "#40000b",
+                      "on-surface-variant": "#584141",
+                      "tertiary": "#540718",
+                      "surface-variant": "#e6e2df",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#5b4300",
+                      "secondary": "#785900",
+                      "on-primary-fixed-variant": "#8e0f28",
+                      "primary-fixed": "#ffdada",
+                      "primary-container": "#800020",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#fdc003",
+                      "inverse-primary": "#ffb3b5",
+                      "surface-bright": "#fdf8f5",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#ffdadb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Plus Jakarta Sans"],
+                      "body": ["Manrope"],
+                      "label": ["Manrope"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#fdf8f5]/80 dark:bg-stone-950/80 backdrop-blur-xl shadow-[0_24px_40px_-4px_rgba(28,27,26,0.05)]">
+<div class="flex justify-between items-center max-w-[1440px] mx-auto px-12 py-4">
+<div class="flex items-center gap-12">
+<a class="text-2xl font-black text-[#800020] dark:text-[#ff4d6a] tracking-tight font-headline" href="#">OfertaCity</a>
+<div class="hidden md:flex gap-8">
+<a class="text-[#800020] dark:text-[#fdc003] font-bold border-b-2 border-[#800020] pb-1 font-label text-xs tracking-widest uppercase" href="#">Explore</a>
+<a class="text-stone-600 dark:text-stone-400 font-medium hover:text-[#800020] transition-colors duration-300 font-label text-xs tracking-widest uppercase" href="#">Trending</a>
+<a class="text-stone-600 dark:text-stone-400 font-medium hover:text-[#800020] transition-colors duration-300 font-label text-xs tracking-widest uppercase" href="#">Collections</a>
+<a class="text-stone-600 dark:text-stone-400 font-medium hover:text-[#800020] transition-colors duration-300 font-label text-xs tracking-widest uppercase" href="#">Categories</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-stone-100/50 transition-colors duration-300">
+<span class="material-symbols-outlined text-[#800020]">location_on</span>
+</button>
+<button class="p-2 rounded-full hover:bg-stone-100/50 transition-colors duration-300">
+<span class="material-symbols-outlined text-stone-600">favorite</span>
+</button>
+</div>
+<button class="bg-[#800020] text-white px-6 py-2 rounded-xl font-bold transition-transform active:scale-95 active:opacity-80">
+                    Sign In
+                </button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-20">
+<!-- Hero Section -->
+<section class="relative h-[600px] flex items-center justify-center px-12 overflow-hidden mb-12">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover" data-alt="vibrant street market in San Rafael Mendoza with warm sunlight illuminating local artisan shops and historic facades" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLG-eeLRn51mjNYTRxKJZTTligp9SqO36UBiUfsDBbOs-0cntK0TDKt0160ZnqLalYJtcPrNCHIUmvZJYv6Gu7xkqtpXQGSKjjh_N5LsMXomd4UmgV0w6mMg5GIXyo-KHRBMKXHgC0CGDljo9XX1ZkfR6wopqH34tQeyR9nsTIo6iajjLYXzVzPhLcSzMiaLmvCzzZKYdjznw0U_U_1guuHaf462OJLLeQqIsnv4Ct527iSrTYt-sdACuyIQYk_clMC-2RUEKNVJ4z"/>
+<div class="absolute inset-0 bg-gradient-to-r from-[#570013]/90 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-[1440px] w-full grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="text-white space-y-6">
+<h1 class="text-6xl font-headline font-extrabold leading-tight tracking-tight">
+                        Descubrí lo mejor <br/>de San Rafael.
+                    </h1>
+<p class="text-lg opacity-90 max-w-md font-body leading-relaxed">
+                        Curamos las ofertas más exclusivas de los comercios locales para que vivas tu ciudad con estilo.
+                    </p>
+<!-- Hero Search & Location -->
+<div class="bg-white p-2 rounded-2xl flex items-center gap-2 max-w-xl shadow-2xl">
+<div class="flex items-center gap-3 px-4 py-3 bg-surface-container-low rounded-xl border-r border-outline-variant/20 min-w-[200px]">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<span class="font-semibold text-on-surface">San Rafael, Mza</span>
+</div>
+<div class="flex-1 flex items-center gap-3 px-4">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface" placeholder="Buscar vinerías, carnicerías..." type="text"/>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-3 rounded-xl font-bold hover:shadow-lg transition-all">
+                            Buscar
+                        </button>
+</div>
+<div class="flex items-center gap-3 py-4">
+<span class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-sm font-bold">12 ofertas activas</span>
+<span class="text-sm opacity-80">actualizado hace 5 minutos</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Selector -->
+<section class="max-w-[1440px] mx-auto px-12 mb-20">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-headline font-bold text-primary">Explorar por rubro</h2>
+<a class="text-primary font-bold text-sm underline decoration-2 underline-offset-4" href="#">Ver todos</a>
+</div>
+<div class="flex gap-6 overflow-x-auto hide-scrollbar pb-4 -mx-4 px-4">
+<div class="flex-shrink-0 group cursor-pointer">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-low flex items-center justify-center mb-3 group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" data-icon="restaurant">restaurant</span>
+</div>
+<span class="block text-center text-xs font-bold font-label tracking-widest uppercase">Carnicería</span>
+</div>
+<div class="flex-shrink-0 group cursor-pointer">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-low flex items-center justify-center mb-3 group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" data-icon="wine_bar">wine_bar</span>
+</div>
+<span class="block text-center text-xs font-bold font-label tracking-widest uppercase">Vinería</span>
+</div>
+<div class="flex-shrink-0 group cursor-pointer">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-low flex items-center justify-center mb-3 group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" data-icon="construction">construction</span>
+</div>
+<span class="block text-center text-xs font-bold font-label tracking-widest uppercase">Ferretería</span>
+</div>
+<div class="flex-shrink-0 group cursor-pointer">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-low flex items-center justify-center mb-3 group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" data-icon="shopping_basket">shopping_basket</span>
+</div>
+<span class="block text-center text-xs font-bold font-label tracking-widest uppercase">Almacén</span>
+</div>
+<div class="flex-shrink-0 group cursor-pointer">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-low flex items-center justify-center mb-3 group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" data-icon="icecream">icecream</span>
+</div>
+<span class="block text-center text-xs font-bold font-label tracking-widest uppercase">Heladería</span>
+</div>
+<div class="flex-shrink-0 group cursor-pointer">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-low flex items-center justify-center mb-3 group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" data-icon="medical_services">medical_services</span>
+</div>
+<span class="block text-center text-xs font-bold font-label tracking-widest uppercase">Farmacia</span>
+</div>
+<div class="flex-shrink-0 group cursor-pointer">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-low flex items-center justify-center mb-3 group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" data-icon="directions_car">directions_car</span>
+</div>
+<span class="block text-center text-xs font-bold font-label tracking-widest uppercase">Talleres</span>
+</div>
+<div class="flex-shrink-0 group cursor-pointer">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-low flex items-center justify-center mb-3 group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl text-primary group-hover:text-white" data-icon="checkroom">checkroom</span>
+</div>
+<span class="block text-center text-xs font-bold font-label tracking-widest uppercase">Indumentaria</span>
+</div>
+</div>
+</section>
+<!-- Active Offers Grid -->
+<section class="max-w-[1440px] mx-auto px-12 pb-24">
+<div class="flex items-center gap-4 mb-10">
+<h2 class="text-3xl font-headline font-extrabold text-on-surface">Ofertas Destacadas</h2>
+<div class="h-px flex-1 bg-outline-variant/30"></div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">sort</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_24px_40px_-4px_rgba(28,27,26,0.05)] transition-transform hover:-translate-y-1">
+<div class="relative aspect-[4/3]">
+<img alt="" class="w-full h-full object-cover" data-alt="premium cuts of fresh argentine beef asado de tira arranged on a rustic wooden board with herbs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDolmDwE0P73Oup7LjMkA0J5-tTnvcY7VH06aczH-Kmyj1GmfiJ8-dpVZPeudyqs9LxgvSxY0LghsK_ePchvsgbAty7q_A4VpvNjP2aaIi__5loPqNKYaXKSTJztxI7yvpL5e2CmuHSy7Yi0Xl31mgzRj51faH0D4jBLGp0H-0E7DEqqDb7vjgDpVp5l0i1pXBpFsQuxLUGFc8S_Qi5cOFS5ZHSQ7W5o_S22uKnmdehqsOKgYMSvRwYgK91enTHo99czsnat4F2bR4w"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg font-bold text-lg shadow-lg z-10 -ml-2 -mt-2">
+                            -30%
+                        </div>
+<div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                            Termina en 04:12:30
+                        </div>
+</div>
+<div class="p-6">
+<span class="block font-label text-[10px] tracking-[0.2em] text-outline uppercase mb-2">Carnicería El Gaucho</span>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-4 leading-tight">Asado de Tira Premium x Kg</h3>
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<span class="text-sm text-outline line-through">$8.500</span>
+<span class="text-2xl font-black text-primary">$5.950</span>
+</div>
+<button class="bg-primary text-white p-3 rounded-xl hover:opacity-90 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_24px_40px_-4px_rgba(28,27,26,0.05)] transition-transform hover:-translate-y-1">
+<div class="relative aspect-[4/3]">
+<img alt="" class="w-full h-full object-cover" data-alt="selection of high-end red wine bottles from San Rafael Mendoza in a dark elegant cellar setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBjPPzHrS54liPHG1cZk9WSfTibpZPtF4PTMRM2sZvkvMWpYZGjafezxzr-RsgP23fFfZ6YvccGEBfhPmPpmC9KsMqPQLjZvzBUto3lSoGS9hHezn39kbrb5ljbesmlsxhxFu4iZXq560AOVKRVKa2wt20xMLCGmxGB8Pz8vuQlj6cEDQXFu1ekAGq6dWt_mLcJ0_kmn7x5mRiNzKCW3bNsZyLoEENHcsXXWvLjQxQ5yJJRtaVII5xorN7n3vwVZ9tnU_ql3zT7pA0"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg font-bold text-lg shadow-lg z-10 -ml-2 -mt-2">
+                            2x1
+                        </div>
+<div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                            Hoy último día
+                        </div>
+</div>
+<div class="p-6">
+<span class="block font-label text-[10px] tracking-[0.2em] text-outline uppercase mb-2">Vinería Los Toneles</span>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-4 leading-tight">Malbec Reserva - Edición Limitada</h3>
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<span class="text-sm text-outline">Por unidad</span>
+<span class="text-2xl font-black text-primary">$4.200</span>
+</div>
+<button class="bg-primary text-white p-3 rounded-xl hover:opacity-90 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_24px_40px_-4px_rgba(28,27,26,0.05)] transition-transform hover:-translate-y-1">
+<div class="relative aspect-[4/3]">
+<img alt="" class="w-full h-full object-cover" data-alt="artisan sourdough bread loaves cooling on a rack in a warm bakery with golden flour dusting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeaIqqREIxQfi9LV0UlTzFFDtU3qWFdexw4wGXJ1LovSfe_VFkVOVjC1GZ_rgncYWKp2wuxykehGjFiqKxwUW0Ggyi_xkQi_8tCITYOd_2CysfwPbILT-1NM_ExiR35hiZGG2-viihQMghwE6Fscfy6PFakZSYosFDnoChqsX-r-FeVhKTui6v2HbywBqdpqT6AVY2OEidNeKidJ7cxuLWVK2PeWS_HelwYjCiLY-ZRsLthjh0VSXZ886CJlDfLR1sxjFoAmFFE831"/>
+<div class="absolute top-4 left-4 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg font-bold text-lg shadow-lg z-10 -ml-2 -mt-2">
+                            -15%
+                        </div>
+<div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                            Termina en 02:45:12
+                        </div>
+</div>
+<div class="p-6">
+<span class="block font-label text-[10px] tracking-[0.2em] text-outline uppercase mb-2">Panadería El Sol</span>
+<h3 class="text-xl font-headline font-bold text-on-surface mb-4 leading-tight">Pan de Campo de Masa Madre</h3>
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<span class="text-sm text-outline line-through">$1.200</span>
+<span class="text-2xl font-black text-primary">$1.020</span>
+</div>
+<button class="bg-primary text-white p-3 rounded-xl hover:opacity-90 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-16 text-center">
+<button class="border-2 border-primary text-primary px-10 py-4 rounded-xl font-bold hover:bg-primary hover:text-white transition-all duration-300">
+                    Cargar más ofertas
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#f8f3f0] dark:bg-stone-900 w-full mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-[1440px] mx-auto px-12 py-16">
+<div class="space-y-6">
+<a class="font-headline font-bold text-2xl text-[#800020] dark:text-[#fdc003]" href="#">OfertaCity</a>
+<p class="font-manrope text-sm leading-relaxed text-stone-500 max-w-xs">
+                    Curamos las mejores experiencias de compra en San Rafael, Mendoza. Calidad editorial para ofertas locales.
+                </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-[#800020] cursor-pointer hover:scale-110 transition-transform">share</span>
+<span class="material-symbols-outlined text-[#800020] cursor-pointer hover:scale-110 transition-transform">mail</span>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-on-surface">Explorar</h4>
+<ul class="space-y-2">
+<li><a class="font-manrope text-sm text-stone-500 hover:text-[#800020] dark:text-stone-400 hover:translate-x-1 transition-transform duration-200 block" href="#">About Us</a></li>
+<li><a class="font-manrope text-sm text-stone-500 hover:text-[#800020] dark:text-stone-400 hover:translate-x-1 transition-transform duration-200 block" href="#">San Rafael City Guide</a></li>
+<li><a class="font-manrope text-sm text-stone-500 hover:text-[#800020] dark:text-stone-400 hover:translate-x-1 transition-transform duration-200 block" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-on-surface">Para Negocios</h4>
+<ul class="space-y-2">
+<li><a class="font-manrope text-sm text-stone-500 hover:text-[#800020] dark:text-stone-400 hover:translate-x-1 transition-transform duration-200 block" href="#">Merchant Portal</a></li>
+<li><a class="font-manrope text-sm text-stone-500 hover:text-[#800020] dark:text-stone-400 hover:translate-x-1 transition-transform duration-200 block" href="#">Publicar Oferta</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-on-surface">Legal</h4>
+<ul class="space-y-2">
+<li><a class="font-manrope text-sm text-stone-500 hover:text-[#800020] dark:text-stone-400 hover:translate-x-1 transition-transform duration-200 block" href="#">Privacy Policy</a></li>
+<li><a class="font-manrope text-sm text-stone-500 hover:text-[#800020] dark:text-stone-400 hover:translate-x-1 transition-transform duration-200 block" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-outline-variant/10 max-w-[1440px] mx-auto px-12 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-manrope text-sm text-stone-500">© 2024 OfertaCity Urban Curator. All rights reserved.</p>
+<div class="flex gap-6">
+<img alt="" class="h-6 grayscale opacity-50" data-alt="minimalist set of local credit card and digital payment logos in monochrome style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-WusZyAqpMs5qYx2CHKob4kNEMuhm8qGzEMR5CVjvFbn4GiD_wRCjrUBekntKKqiQas_sgjM9WmIVX-7cdLoFVkXBpYpohD461ZZsuNuj5l-uit7dwTEIc45a8mGAm_Hs_g268EVOQvdjyR3fBumj4qL4lYi7embZYfovhUHZoYsbuTRadtnh8_KGIOYbNQMp0MaM-IFuisSb6_qG4IZUvNxOYczgXNTBUa_psjZSn9y55qEH35b0HxAOXpD9ylreM5hSlLWEPHPU"/>
+</div>
+</div>
+</footer>
+</body></html>
